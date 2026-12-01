@@ -1,0 +1,139 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Salin Prix</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Salin Prix">
+<meta name="theme-color" content="#f4f7f6"><meta name="color-scheme" content="light"><meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="manifest" href="manifest.webmanifest"><style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#163d3b;background:#f4f7f6}*{box-sizing:border-box}body{margin:0;padding:24px}.app{max-width:840px;margin:auto}.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}h1{font-size:25px;margin:0}small,.muted{color:#657c79}.panel{background:white;border:1px solid #dce7e3;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 4px 16px #0a363008}.section-title{font-size:13px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:#54716b;margin:0 0 16px}.options{display:flex;flex-wrap:wrap;gap:20px;margin-bottom:20px}label.check{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px}input[type=checkbox]{accent-color:#087e71;width:17px;height:17px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.line{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.field{min-width:0}.field label,.labelrow{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:650;color:#49635e;margin-bottom:7px;gap:6px}.field input[type=text]{width:100%;padding:13px 12px;border:1px solid #cbdcd6;border-radius:11px;background:white;color:#123d39;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;outline:none}.field input:focus{border-color:#058f7f;box-shadow:0 0 0 3px #058f7f22}.field.highlight input{background:#f0faf7}.lock{border:1px solid #cbdcd6;background:white;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:12px;color:#476660;white-space:nowrap}.lock.on{background:#0e625a;border-color:#0e625a;color:white}.margin{background:#f4f8f6;padding:12px;border-radius:13px}.margin input{background:white}.markup-note{margin-top:7px;font-size:11px;line-height:1.4;color:#607c75;font-weight:500}.arrow{margin:12px auto;text-align:center;color:#87a09b;font-size:20px}.neg{border:1px solid #9bcfc2;background:#f0faf7;border-radius:15px;padding:18px;margin-top:19px}.neg h2{margin:0 0 8px;font-size:16px}.stats{display:flex;justify-content:space-between;gap:12px;margin:18px 0}.stats b{font-size:24px;display:block}.stats div:last-child{text-align:right}input[type=range]{width:100%;accent-color:#087e71;cursor:pointer}.range-labels{display:flex;justify-content:space-between;font-size:12px;color:#5b7770}.hint{font-size:13px;color:#5b7770;line-height:1.5}.warning{color:#a33d23;font-weight:600}.footer{display:flex;justify-content:space-between;align-items:center;gap:12px}button.reset{background:white;border:1px solid #b7ccc5;border-radius:9px;padding:10px 15px;cursor:pointer;color:#245b54}@media(max-width:560px){body{padding:12px}.panel{padding:16px}.line{gap:9px}.field input[type=text]{font-size:17px;padding:11px 8px}.field label,.labelrow{font-size:12px}.lock{font-size:11px;padding:4px 6px}h1{font-size:21px}}
+
+/* Module de moyenisation - independant du simulateur V6 */
+.avg-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.avg-heading h2{margin:0;font-size:18px}.avg-sub{font-size:12px;color:#657c79;margin:8px 0 18px}.avg-table{width:100%;border-collapse:collapse;font-size:13px}.avg-table th{text-align:left;font-size:11px;color:#54716b;padding:9px 5px;border-bottom:1px solid #dce7e3}.avg-table td{padding:8px 5px;border-bottom:1px solid #edf2ef}.avg-table input{width:100%;min-width:0;padding:10px 8px;border:1px solid #cbdcd6;border-radius:9px;color:#163d3b;font:600 15px Inter,Segoe UI,Arial,sans-serif}.avg-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.avg-table .remove{background:#fff;border:1px solid #dce7e3;border-radius:8px;padding:8px 10px;cursor:pointer;color:#9a443a}.avg-actions{display:flex;gap:10px;margin:15px 0;flex-wrap:wrap}.avg-btn{border:1px solid #0e625a;background:#0e625a;color:#fff;border-radius:9px;padding:10px 14px;font-weight:650;cursor:pointer}.avg-btn.secondary{background:white;color:#245b54;border-color:#b7ccc5}.avg-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.avg-kpi{background:#f0faf7;border-radius:12px;padding:13px}.avg-kpi small{display:block;font-size:11px}.avg-kpi strong{display:block;font-size:21px;margin-top:5px;font-variant-numeric:tabular-nums}.avg-note{font-size:12px;line-height:1.5;color:#657c79}.avg-warning{color:#a33d23;font-size:12px;font-weight:650}.avg-scroll{overflow-x:auto}.avg-table{min-width:540px}@media(max-width:560px){.avg-kpis{grid-template-columns:1fr 1fr}.avg-kpi strong{font-size:18px}}
+.avg-simple{min-width:540px;table-layout:fixed}.avg-simple th[scope=row]{font-weight:650;text-align:left}.avg-simple tfoot td,.avg-simple tfoot th{padding:14px 5px;border-top:2px solid #0e625a;background:#eaf7f2;font-weight:800}.avg-simple .avg-pmp{color:#087e71}.avg-simple td.num{font-weight:650}.avg-simple input{font-size:14px;padding:10px 7px}.avg-simple .remove{padding:6px 9px}
+
+/* Onglets et contraste */
+.tabs{display:flex;gap:8px;margin:0 0 18px;border-bottom:1px solid #cbdcd6;padding-bottom:10px}
+.tab{border:1px solid #cbdcd6;border-radius:10px;background:#fff;color:#163d3b;font-size:15px;font-weight:700;padding:12px 18px;cursor:pointer}
+.tab[aria-selected="true"]{background:#0e625a;color:#fff;border-color:#0e625a}
+.tab:focus-visible{outline:3px solid #27b09d;outline-offset:2px}
+.tabpage[hidden]{display:none!important}
+.avg-table input,.avg-table input[type=text]{background:#fff!important;color:#163d3b!important;-webkit-text-fill-color:#163d3b!important;color-scheme:light}
+.avg-table td,.avg-table th{color:#163d3b}
+.avg-simple tfoot td,.avg-simple tfoot th{background:#eaf7f2!important;color:#163d3b!important}
+.avg-simple .avg-pmp{color:#075e54!important}
+@media(prefers-color-scheme:dark){.panel{background:#fff;color:#163d3b}.avg-table input{background:#fff;color:#163d3b}}
+.purchase-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.purchase-fees{display:flex;flex-direction:column;gap:12px;padding:8px 12px;background:#f4f8f6;border-radius:12px}.purchase-fees .field input[type=text]{font-size:16px;padding:9px 10px}.port-under{margin-top:12px;max-width:230px}.port-under label{display:block;font-size:13px;font-weight:650;color:#49635e;margin-bottom:7px}.port-under input[type=text]{font-size:16px;padding:9px 10px}.rfa-option{margin:14px 0 0}@media(max-width:560px){.purchase-layout{grid-template-columns:1fr 1fr;gap:9px}.purchase-fees{padding:8px}.purchase-fees .field input[type=text]{font-size:15px}.port-under{max-width:100%}}
+/* V11 : mise en page compacte, calculs inchanges */
+.purchase-layout.refined{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:18px}
+.purchase-left{min-width:0}.purchase-left .purchase-fees{margin-top:12px;display:flex;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap;padding:10px}
+.purchase-left .purchase-fees .field{flex:1;min-width:125px}
+.purchase-result{padding:14px;background:#f0faf7;border:1px solid #dce7e3;border-radius:12px}
+.port-rfa-row{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin-top:12px}
+.port-rfa-row .port-under{margin:0;flex:1;min-width:110px}
+.rfa-inline{min-height:44px;white-space:nowrap;padding-bottom:6px}
+@media(max-width:560px){.purchase-layout.refined{gap:10px}.purchase-left .purchase-fees{padding:8px;gap:8px}.purchase-result{padding:9px}.port-rfa-row{gap:8px}.rfa-inline{font-size:12px}}
+/* iPhone : encoche, plein ecran, pas de zoom auto sur les champs (<16px declenche le zoom iOS) */
+html{-webkit-text-size-adjust:100%;background:#f4f7f6}
+body{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+input,button{touch-action:manipulation}
+input[type=text]{font-size:max(16px,1em)!important}
+.avg-table input,.avg-simple input,.purchase-fees .field input[type=text],.port-under input[type=text]{font-size:16px!important}
+</style></head><body><main class="app"><div class="header"><div><h1>SALIN | Calcul prix</h1><small>Négociation, prix d’achat cible & arbitrage · €/bouteille</small></div><span style="font-size:27px">⚖</span></div>
+<nav class="tabs" role="tablist" aria-label="Outils de calcul"><button type="button" class="tab" id="tabPrice" role="tab" aria-selected="true" aria-controls="pagePrice">Calcul prix & marges</button><button type="button" class="tab" id="tabAverage" role="tab" aria-selected="false" aria-controls="pageAverage">Moyenisation</button></nav><div id="pagePrice" class="tabpage" role="tabpanel" aria-labelledby="tabPrice"><section class="panel"><p class="section-title">Construction du prix</p><div class="purchase-layout refined"><div class="purchase-left"><div class="field"><label for="achat">Prix d'achat fournisseur HT</label><input id="achat" type="text" inputmode="decimal"></div><div class="purchase-fees"><label class="check"><input id="court" type="checkbox" checked> Courtage 2 %</label><div class="field"><label for="amont">Transport amont (€)</label><input id="amont" type="text" inputmode="decimal" value="0,10"></div></div></div><div class="field purchase-result"><div class="labelrow"><label for="revient">Prix de revient HT</label><button id="lockCost" class="lock" type="button" aria-pressed="false">🔓 Libre</button></div><input id="revient" type="text" inputmode="decimal"></div></div><div class="arrow">↓</div><div class="line"><div class="field"><label for="depart">Prix de vente départ HT</label><input id="depart" type="text" inputmode="decimal"><div class="port-rfa-row"><div class="port-under"><label for="port">Port client (€)</label><input id="port" type="text" inputmode="decimal" value="0,65"></div><label class="check rfa-inline"><input id="rfa" type="checkbox"> RFA 5 %</label></div></div><div class="field margin"><label for="salin">Marge nette Salin (%)</label><input id="salin" type="text" inputmode="decimal"></div></div><div class="arrow">↓</div><div class="line"><div class="field highlight"><div class="labelrow"><label for="pvc">PVC consommateur TTC</label><button id="lockPvc" class="lock" type="button" aria-pressed="false">🔓 Libre</button></div><input id="pvc" type="text" inputmode="decimal"></div><div class="field margin"><label for="dist">Marge distributeur (%)</label><input id="dist" type="text" inputmode="decimal"><div class="markup-note" id="distMarkup" aria-live="polite"></div></div></div><div class="neg" id="target" hidden><h2>🎯 Prix d’achat fournisseur cible</h2><div class="hint">PVC fixé · Prix de revient libre · Les deux marges saisies sont conservées.</div><div class="stats"><div><small>Achat fournisseur HT</small><b id="targetPurchase">—</b></div><div><small>Revient maximum HT</small><b id="targetCost">—</b></div></div><p id="targetWarning" class="hint warning" hidden></p></div><div class="neg" id="neg" hidden><h2>↔ Arbitrage des marges</h2><div class="hint">Prix de revient et PVC verrouillés. Déplace le curseur pour répartir la rentabilité sans modifier ces deux prix.</div><div class="stats"><div><small>Marge nette Salin</small><b id="sStat">—</b></div><div><small>Marge distributeur</small><b id="dStat">—</b></div></div><input id="balance" type="range" min="0" max="99.9" step="0.1"><div class="range-labels"><span>Favoriser distributeur</span><span>Favoriser Salin</span></div><p id="warning" class="hint warning" hidden></p></div></section><div class="footer"><span class="hint">Marges nettes après RFA · TVA 20 % · Port client intégré au coût distributeur.</span><button class="reset" id="reset" type="button">↺ Réinitialiser</button></div></div><div id="pageAverage" class="tabpage" role="tabpanel" aria-labelledby="tabAverage" hidden><section class="panel" id="averageModule"><div class="avg-heading"><h2>Moyenisation stocks & achats</h2></div><p class="avg-sub">Simulation indépendante · Volume en bouteilles · Montants HT</p><div class="avg-scroll"><table class="avg-table avg-simple"><colgroup><col style="width:24%"><col style="width:23%"><col style="width:22%"><col style="width:26%"><col style="width:5%"></colgroup><thead><tr><th>Désignation</th><th>Volume</th><th>PA (€ / bt)</th><th>Montant (€)</th><th></th></tr></thead><tbody><tr><th scope="row">Stock</th><td><input id="avgStockQty" type="text" inputmode="decimal" value="10000" aria-label="Volume stock"></td><td><input id="avgStockCost" type="text" inputmode="decimal" value="3,00" aria-label="Prix de revient stock"></td><td class="num" id="avgInitialValue">—</td><td></td></tr></tbody><tbody id="avgRows"></tbody><tfoot><tr class="avg-total"><th scope="row">TOTAL</th><td class="num" id="avgTotalQty">—</td><td class="num avg-pmp" id="avgPmp">—</td><td class="num" id="avgTotalValue">—</td><td></td></tr></tfoot></table></div><div class="avg-actions"><button class="avg-btn" id="avgAdd" type="button">+ Ajouter un achat</button><button class="avg-btn secondary" id="avgReset" type="button">Réinitialiser</button></div><div class="options" style="margin:8px 0 10px"><label class="check"><input id="avgBroker" type="checkbox"> Courtage 2 % sur achats</label></div><div class="field" style="max-width:260px"><label for="avgTransport">Transport amont / bouteille (€)</label><input id="avgTransport" type="text" inputmode="decimal" value="0,00"></div><p class="avg-note">Stock : PA = prix de revient historique. Achats : PA = prix d'achat fournisseur ; le montant intègre le courtage et le transport amont éventuels. Dans TOTAL, PA = prix de revient moyen pondéré.</p><p class="section-title" style="margin-top:24px">Prix de vente & marge</p><div class="two"><div class="field"><label for="avgSale">Prix de vente départ HT (€)</label><input id="avgSale" type="text" inputmode="decimal" value="4,50"></div><div class="field margin"><label for="avgMargin">Marge sur prix de vente (%)</label><input id="avgMargin" type="text" inputmode="decimal"></div></div><p id="avgWarning" class="avg-warning" hidden></p><p class="avg-note">Marge = (PV HT − prix de revient moyen) / PV HT. Hors RFA et port aval. PV et marge sont modifiables.</p></section></div></main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),ids=['achat','revient','depart','pvc','salin','dist','amont','port'];
+let s={achat:3,revient:3.16,depart:3.16/.6,pvc:(3.16/.6+.65)*1.2/.75,salin:40,dist:25,amont:.10,port:.65,court:true,rfa:false,lockCost:false,lockPvc:false};
+const val=x=>{const n=Number(String(x).trim().replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:NaN};
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const rate=()=>s.court?.02:0,rr=()=>s.rfa?.05:0;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const calc=()=>{s.achat=(s.revient-s.amont)/(1+rate());s.salin=s.depart>0?100*(1-s.revient/(s.depart*(1-rr()))):0;s.dist=s.pvc>0?100*(1-(s.depart*(1-rr())+s.port)/(s.pvc/1.2)):0};
+const fromCost=()=>{s.revient=s.achat*(1+rate())+s.amont};
+const saleFromSalin=m=>s.revient/((1-m/100)*(1-rr()));
+const pvcFromDist=d=>(s.depart*(1-rr())+s.port)*1.2/(1-d/100);
+const saleFromDist=d=>((s.pvc/1.2)*(1-d/100)-s.port)/(1-rr());
+const targetFromMargins=()=>{s.depart=saleFromDist(clamp(s.dist,0,99.9));s.revient=s.depart*(1-rr())*(1-clamp(s.salin,0,99.9)/100);};
+const sync=(changed)=>{
+ // La RFA est une remise commerciale : elle ne modifie ni le cout de revient ni le PV depart.
+ // PVC verrouille : la marge distributeur s'ajuste. PVC libre : le PVC s'ajuste
+ // pour conserver la marge distributeur precedente.
+ if(changed==='rfa'){
+  if(!s.lockPvc)s.pvc=pvcFromDist(clamp(s.dist,0,99.9));
+  calc();render(changed);return;
+ }
+ // PVC fixed + cost free: both entered margins determine the target supplier price.
+ if(s.lockPvc&&!s.lockCost){
+  if(['pvc','salin','dist','port','rfa','amont','court'].includes(changed)){
+   if(['amont','court'].includes(changed)){
+    // Cost is unchanged; the supplier target changes through calc().
+   }else{targetFromMargins()}
+  }else if(changed==='achat'){
+   fromCost();s.depart=saleFromSalin(clamp(s.salin,0,99.9));
+  }else if(changed==='depart'){
+   s.revient=s.depart*(1-rr())*(1-clamp(s.salin,0,99.9)/100);
+  }
+ }else if(changed==='achat'){
+  fromCost();if(!s.lockPvc){s.depart=saleFromSalin(clamp(s.salin,0,99.9));s.pvc=pvcFromDist(clamp(s.dist,0,99.9))}
+ }else if(changed==='revient'||changed==='amont'||changed==='court'){
+  if(changed!=='revient')fromCost();if(!s.lockPvc){s.depart=saleFromSalin(clamp(s.salin,0,99.9));s.pvc=pvcFromDist(clamp(s.dist,0,99.9))}
+ }else if(changed==='depart'){
+  if(!s.lockPvc)s.pvc=pvcFromDist(clamp(s.dist,0,99.9));
+ }else if(changed==='pvc'){
+  // With both prices fixed, changing PVC recalculates distributor margin.
+ }else if(changed==='salin'||changed==='balance'){
+  s.depart=saleFromSalin(clamp(s.salin,0,99.9));if(!s.lockPvc)s.pvc=pvcFromDist(clamp(s.dist,0,99.9));
+ }else if(changed==='dist'){
+  if(s.lockPvc)s.depart=saleFromDist(clamp(s.dist,0,99.9));else s.pvc=pvcFromDist(clamp(s.dist,0,99.9));
+ }else if(changed==='port'||changed==='rfa'){
+  if(!s.lockPvc)s.pvc=pvcFromDist(clamp(s.dist,0,99.9));
+ }
+ calc();render(changed);
+};
+const render=(skip)=>{for(const id of ids){if(id===skip&&document.activeElement===$(id))continue;$(id).value=fmt(s[id]);} $('court').checked=s.court;$('rfa').checked=s.rfa;const d=s.dist/100;$('distMarkup').textContent=d>=0&&d<1?'Mark-up HT : +'+fmt(100*d/(1-d),1)+' %  ·  Coef. TTC : ×'+fmt(1.2/(1-d),2):'Mark-up non calculable';
+ for(const [id,on] of [['lockCost',s.lockCost],['lockPvc',s.lockPvc]]){const b=$(id);b.classList.toggle('on',on);b.textContent=on?'🔒 Fixé':'🔓 Libre';b.setAttribute('aria-pressed',String(on))}
+ const locked=s.lockCost&&s.lockPvc;$('neg').hidden=!locked;const targeting=s.lockPvc&&!s.lockCost;$('target').hidden=!targeting;if(targeting){$('targetPurchase').textContent=fmt(s.achat)+' €';$('targetCost').textContent=fmt(s.revient)+' €';const bad=s.achat<0||s.revient<0||s.depart<0;$('targetWarning').hidden=!bad;$('targetWarning').textContent=bad?'Objectif non rentable : le PVC et les marges demandées ne couvrent pas les frais.':'';}
+ if(locked){const available=s.pvc/1.2-s.port;const max=available>0?100*(1-s.revient/available):0;const feasible=max>=0&&s.revient>=0;const upper=feasible?clamp(max,0,99.9):0;$('balance').max=String(Math.max(0.1,upper));$('balance').value=String(clamp(s.salin,0,Math.max(.1,upper)));$('balance').disabled=!feasible;$('sStat').textContent=fmt(s.salin,1)+' %';$('dStat').textContent=fmt(s.dist,1)+' %';$('warning').hidden=feasible;$('warning').textContent=feasible?'':'PVC insuffisant pour couvrir le prix de revient et le port client.'}
+};
+for(const id of ids){$(id).addEventListener('input',e=>{const x=val(e.target.value);if(!Number.isFinite(x)||x<0)return;if((id==='salin'||id==='dist')&&x>=100)return;
+ if(id==='achat'){s.achat=x;s.lockCost=false}
+ else if(id==='revient'){s.revient=x;s.lockCost=true}
+ else if(id==='pvc'){s.pvc=x;s.lockPvc=true}
+ else if(id==='salin'){s.salin=x}
+ else if(id==='dist'){s.dist=x}
+ else s[id]=x;
+ sync(id)});$(id).addEventListener('blur',()=>render(null))}
+ for(const id of ['court','rfa'])$(id).addEventListener('change',e=>{s[id]=e.target.checked;sync(id)});
+ $('lockCost').addEventListener('click',()=>{s.lockCost=!s.lockCost;if(s.lockPvc&&!s.lockCost)targetFromMargins();calc();render(null)});
+ $('lockPvc').addEventListener('click',()=>{s.lockPvc=!s.lockPvc;if(s.lockPvc&&!s.lockCost)targetFromMargins();calc();render(null)});
+ $('balance').addEventListener('input',e=>{s.salin=Number(e.target.value);sync('balance')});
+ $('reset').addEventListener('click',()=>{s={achat:3,revient:3.16,depart:3.16/.6,pvc:(3.16/.6+.65)*1.2/.75,salin:40,dist:25,amont:.10,port:.65,court:true,rfa:false,lockCost:false,lockPvc:false};render(null)});
+ render(null);
+})();
+
+// Module de moyenisation independant : aucun changement au calcul V6.
+(()=>{'use strict';
+ const el=id=>document.getElementById(id);
+ const parse=x=>{const str=String(x).trim().replace(/\s/g,'').replace(',','.');if(str==='')return NaN;const n=Number(str);return Number.isFinite(n)?n:NaN};
+ const money=n=>Number.isFinite(n)?n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €':'—';
+ const number=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+ let rows=[],nextId=1,mode='sale';
+ const add=(qty='',price='')=>{const id=nextId++;rows.push({id,qty,price});const tr=document.createElement('tr');tr.dataset.id=id;tr.innerHTML='<th scope="row">Achat '+id+'</th><td><input aria-label="Volume achat '+id+'" data-col="qty" inputmode="decimal" type="text"></td><td><input aria-label="Prix achat '+id+'" data-col="price" inputmode="decimal" type="text"></td><td class="num" data-result="value">—</td><td><button class="remove" type="button" aria-label="Supprimer achat '+id+'">×</button></td>';
+ tr.querySelector('[data-col=qty]').value=qty;tr.querySelector('[data-col=price]').value=price;
+ tr.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{const r=rows.find(r=>r.id===id);r[inp.dataset.col]=inp.value;render()}));
+ tr.querySelector('button').addEventListener('click',()=>{rows=rows.filter(r=>r.id!==id);tr.remove();render()});el('avgRows').appendChild(tr);render()};
+ function render(){const q=parse(el('avgStockQty').value),c=parse(el('avgStockCost').value),t=parse(el('avgTransport').value);const broker=el('avgBroker').checked;let valid=[q,c,t].every(v=>Number.isFinite(v)&&v>=0);let qty=valid?q:0,value=valid?q*c:0;
+ el('avgInitialValue').textContent=valid?money(q*c):'—';
+ rows.forEach(r=>{const tr=el('avgRows').querySelector('[data-id="'+r.id+'"]');const vq=r.qty===''?0:parse(r.qty),vp=r.price===''?0:parse(r.price);const ok=Number.isFinite(vq)&&Number.isFinite(vp)&&vq>=0&&vp>=0&&valid;const unit=ok?vp*(broker?1.02:1)+t:NaN;const v=ok?vq*unit:NaN;tr.querySelector('[data-result=value]').textContent=money(v);if(ok){qty+=vq;value+=v}else valid=false});
+ const pmp=valid&&qty>0?value/qty:NaN;el('avgTotalQty').textContent=valid?number(qty):'—';el('avgTotalValue').textContent=valid?money(value):'—';el('avgPmp').textContent=money(pmp);
+ const warning=el('avgWarning');warning.hidden=true;
+ if(mode==='margin'){const m=parse(el('avgMargin').value);if(Number.isFinite(m)&&m<100&&Number.isFinite(pmp)){el('avgSale').value=number(pmp/(1-m/100),2)}else{el('avgSale').value='';warning.textContent='Saisir une marge inférieure à 100 % et un volume total positif.';warning.hidden=false}}
+ else{const sv=parse(el('avgSale').value);if(Number.isFinite(sv)&&sv>0&&Number.isFinite(pmp)){el('avgMargin').value=number(100*(1-pmp/sv),2)}else{el('avgMargin').value='';if(Number.isFinite(pmp)){warning.textContent='Saisir un prix de vente strictement positif.';warning.hidden=false}}}
+ if(!valid){warning.textContent='Vérifier les quantités, prix et frais : valeurs positives requises.';warning.hidden=false}
+ }
+ ['avgStockQty','avgStockCost','avgTransport'].forEach(id=>el(id).addEventListener('input',render));el('avgBroker').addEventListener('change',render);
+ el('avgSale').addEventListener('input',()=>{mode='sale';render()});el('avgMargin').addEventListener('input',()=>{mode='margin';render()});
+ el('avgAdd').addEventListener('click',()=>add());el('avgReset').addEventListener('click',()=>{rows=[];nextId=1;el('avgRows').innerHTML='';el('avgStockQty').value='10000';el('avgStockCost').value='3,00';el('avgTransport').value='0,00';el('avgBroker').checked=false;el('avgSale').value='4,50';mode='sale';add()});add();
+})();
+
+(()=>{const tabs=[document.getElementById('tabPrice'),document.getElementById('tabAverage')];const pages=[document.getElementById('pagePrice'),document.getElementById('pageAverage')];function show(i){tabs.forEach((tab,j)=>{tab.setAttribute('aria-selected',String(i===j));tab.tabIndex=i===j?0:-1;pages[j].hidden=i!==j});}tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>show(i));tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(i+(e.key==='ArrowRight'?1:-1)+2)%2;show(next);tabs[next].focus()}})});show(0)})();
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script></body></html>
